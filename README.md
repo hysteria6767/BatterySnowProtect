@@ -4,9 +4,8 @@
 
 **BatterySnowProtect (BSP)** — автономная iOS-утилита с открытым исходным кодом и интерфейсом в стиле **Liquid Glass**, разработанная для защиты литий-ионных аккумуляторов iPhone от глубокого переохлаждения, резкой просадки напряжения и морозного троттлинга без использования джейлбрейка.
 
-- **Разработчик:** [@anigilated](https://t.me)
-- **Telegram-канал проекта:** [iOS Sea](https://t.me)
-- **Исходный код:** [https://github.com](https://github.com)
+- **Разработчик:** [@anigilated](https://t.me/anigilated)
+- **Исходный код:** [https://github.com](https://github.com/hysteria6767/BatterySnowProtect/tree/main)
 
 ---
 
@@ -65,7 +64,7 @@
 
 ### Способ 2: Локальная сборка на macOS
 ```bash
-git clone https://github.com
+git clone https://github.com/hysteria6767/BatterySnowProtect/tree/main
 cd BatterySnowProtect
 brew install xcodegen
 xcodegen generate
@@ -87,9 +86,8 @@ xcodebuild -project BatterySnowProtect.xcodeproj -scheme BatterySnowProtect -con
 
 **BatterySnowProtect (BSP)** is an open-source, standalone iOS utility featuring a **Liquid Glass** interface, designed to protect iPhone lithium-ion batteries from deep overcooling, sudden voltage drops, and cold-induced CPU throttling without requiring a jailbreak.
 
-- **Developer:** [@anigilated](https://t.me)
-- **Project Telegram Channel:** [iOS Sea](https://t.me)
-- **Source Code:** [https://github.com](https://github.com)
+- **Developer:** [@anigilated](https://t.me/anigilated)
+- **Source Code:** [https://github.com]([https://github.com](https://github.com/hysteria6767/BatterySnowProtect/tree/main))
 
 ---
 
@@ -148,7 +146,7 @@ To prevent iOS from suspending the thermal monitor when the device is locked in 
 
 ### Option 2: Build Locally on macOS
 ```bash
-git clone https://github.com
+git clone [https://github.com](https://github.com/hysteria6767/BatterySnowProtect/tree/main)
 cd BatterySnowProtect
 brew install xcodegen
 xcodegen generate
