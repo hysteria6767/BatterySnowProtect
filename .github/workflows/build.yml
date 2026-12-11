@@ -27,7 +27,7 @@ jobs:
               type: application
               platform: iOS
               deploymentTarget: "16.0"
-              sources: [BSPApp.swift, ThermalGovernor.swift]
+              sources: [BSPApp.swift, ThermalGovernor.swift, BrandIcons.swift]
               info:
                 path: Info.plist
                 properties:
