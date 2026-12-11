@@ -80,7 +80,7 @@ struct HomeTabView: View {
         VStack(spacing: 18) {
             Button(action: {
                 withAnimation(.spring(response: 0.35, dampingFraction: 0.75)) {
-                    gov.isRunning ? gov.stop() : gov.start()
+                    if gov.isRunning { gov.stop() } else { gov.start() }
                 }
             }) {
                 HStack(spacing: 12) {
@@ -95,7 +95,7 @@ struct HomeTabView: View {
                 .background(.ultraThinMaterial)
                 .background(gov.isRunning ? Color.orange.opacity(0.22) : Color.blue.opacity(0.20))
                 .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
-                .overlay(RoundedRectangle(cornerRadius: 26, style: .continuous).stroke(.white.opacity(0.4), lineWidth: 1.2))
+                .overlay(RoundedRectangle(cornerRadius: 26, style: .continuous).stroke(Color.white.opacity(0.4), lineWidth: 1.2))
             }
             .buttonStyle(.plain)
 
@@ -104,13 +104,13 @@ struct HomeTabView: View {
                 Text(gov.localizedStatus).font(.subheadline).foregroundColor(gov.isRunning ? .orange : .secondary)
                 Divider().opacity(0.4)
 
-                InfoRow(title: gov.t("Заряд АКБ", "Battery Level"), value: "\(gov.batteryLevel)%", valueColor: gov.batteryLevel < 35 ? .red : .primary)
+                InfoRow(title: gov.t("Заряд АКБ", "Battery Level"), value: String(gov.batteryLevel) + "%", valueColor: gov.batteryLevel < 35 ? .red : .primary)
                 InfoRow(title: gov.t("Состояние питания", "Power State"), value: gov.isCharging ? gov.t("Заряжается (блок)", "Charging (locked)") : gov.t("От аккумулятора", "On Battery"), valueColor: gov.isCharging ? .orange : .secondary)
                 InfoRow(title: gov.t("Нагрев корпуса", "Thermal State"), value: thermalLabel, valueColor: thermalColor)
                 InfoRow(title: gov.t("Энергосбережение", "Low Power Mode"), value: gov.isLowPower ? gov.t("Включено", "Enabled") : gov.t("Выключено", "Off"), valueColor: .secondary)
 
                 if let temp = gov.outdoorTemp {
-                    InfoRow(title: gov.t("Погода на улице", "Outdoor Weather"), value: "\(temp)°C", valueColor: .cyan)
+                    InfoRow(title: gov.t("Погода на улице", "Outdoor Weather"), value: String(temp) + "°C", valueColor: .cyan)
                 }
 
                 Divider().opacity(0.4)
@@ -120,7 +120,7 @@ struct HomeTabView: View {
             .padding(20)
             .background(.ultraThinMaterial)
             .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: 26, style: .continuous).stroke(.white.opacity(0.35), lineWidth: 1))
+            .overlay(RoundedRectangle(cornerRadius: 26, style: .continuous).stroke(Color.white.opacity(0.35), lineWidth: 1))
         }
     }
 }
@@ -146,7 +146,7 @@ struct SettingsTabView: View {
         VStack(spacing: 16) {
             VStack(alignment: .leading, spacing: 10) {
                 Text(gov.t("Тема оформления", "Appearance")).font(.subheadline.weight(.semibold))
-                Picker("", selection: $gov.appTheme) {
+                Picker("Theme", selection: $gov.appTheme) {
                     Text(gov.t("Системная", "System")).tag(AppTheme.system)
                     Text(gov.t("Темная", "Dark")).tag(AppTheme.dark)
                     Text(gov.t("Светлая", "Light")).tag(AppTheme.light)
@@ -156,7 +156,7 @@ struct SettingsTabView: View {
 
             VStack(alignment: .leading, spacing: 10) {
                 Text(gov.t("Язык интерфейса", "Language")).font(.subheadline.weight(.semibold))
-                Picker("", selection: $gov.appLang) {
+                Picker("Lang", selection: $gov.appLang) {
                     Text("Русский").tag(AppLang.ru)
                     Text("English").tag(AppLang.en)
                 }.pickerStyle(.segmented)
@@ -207,7 +207,7 @@ struct LiquidGlassTabBar: View {
             tabButton(index: 1, icon: "gearshape.fill")
         }
         .padding(6).background(.ultraThinMaterial).clipShape(Capsule())
-        .overlay(Capsule().stroke(.white.opacity(0.4), lineWidth: 1.2))
+        .overlay(Capsule().stroke(Color.white.opacity(0.4), lineWidth: 1.2))
     }
 
     @ViewBuilder
@@ -223,7 +223,7 @@ struct LiquidGlassTabBar: View {
                 .frame(height: 50)
                 .background {
                     if isSelected {
-                        Capsule().fill(.thinMaterial).overlay(Capsule().stroke(.white.opacity(0.45), lineWidth: 1)).matchedGeometryEffect(id: "ACTIVE_TAB", in: namespace)
+                        Capsule().fill(.thinMaterial).overlay(Capsule().stroke(Color.white.opacity(0.45), lineWidth: 1)).matchedGeometryEffect(id: "ACTIVE_TAB", in: namespace)
                     }
                 }
         }.buttonStyle(.plain)
