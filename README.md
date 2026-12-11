@@ -5,7 +5,7 @@
 **BatterySnowProtect (BSP)** — автономная iOS-утилита с открытым исходным кодом и интерфейсом в стиле **Liquid Glass**, разработанная для защиты литий-ионных аккумуляторов iPhone от глубокого переохлаждения, резкой просадки напряжения и морозного троттлинга без использования джейлбрейка.
 
 - **Разработчик:** [@anigilated](https://t.me/anigilated)
-- **Исходный код:** [https://github.com](https://github.com/hysteria6767/BatterySnowProtect/tree/main)
+- **Исходный код:** [[https://github.com](https://github.com/hysteria6767/BatterySnowProtect/tree/main)](https://github.com/hysteria6767/BatterySnowProtect/tree/main)
 
 ---
 
@@ -87,7 +87,7 @@ xcodebuild -project BatterySnowProtect.xcodeproj -scheme BatterySnowProtect -con
 **BatterySnowProtect (BSP)** is an open-source, standalone iOS utility featuring a **Liquid Glass** interface, designed to protect iPhone lithium-ion batteries from deep overcooling, sudden voltage drops, and cold-induced CPU throttling without requiring a jailbreak.
 
 - **Developer:** [@anigilated](https://t.me/anigilated)
-- **Source Code:** [https://github.com]([https://github.com](https://github.com/hysteria6767/BatterySnowProtect/tree/main))
+- **Source Code:** [[https://github.com](https://github.com/hysteria6767/BatterySnowProtect/tree/main)]([https://github.com](https://github.com/hysteria6767/BatterySnowProtect/tree/main))
 
 ---
 
