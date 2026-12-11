@@ -1,0 +1,63 @@
+name: Build BSP IPA
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-14
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode Project
+        run: |
+          cat << 'EOF' > project.yml
+          name: BatterySnowProtect
+          options:
+            bundleIdPrefix: com.anigilated
+          targets:
+            BatterySnowProtect:
+              type: application
+              platform: iOS
+              deploymentTarget: "16.0"
+              sources: [BSPApp.swift, ThermalGovernor.swift]
+              info:
+                path: Info.plist
+                properties:
+                  CFBundleDisplayName: BSP
+                  CFBundleShortVersionString: "1.0"
+                  CFBundleVersion: "1"
+                  UILaunchScreen: {}
+                  UIBackgroundModes: [audio]
+                  CFBundleURLTypes:
+                    - CFBundleURLSchemes: [bsp]
+          EOF
+          xcodegen generate
+
+      - name: Build Unsigned IPA
+        run: |
+          xcodebuild -project BatterySnowProtect.xcodeproj \
+            -scheme BatterySnowProtect \
+            -configuration Release \
+            -sdk iphoneos \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            build
+
+          mkdir -p Payload
+          cp -r build/Release-iphoneos/BatterySnowProtect.app Payload/
+          zip -r bsp-project-1.0.ipa Payload
+
+      - name: Upload IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: bsp-project-1.0
+          path: bsp-project-1.0.ipa
