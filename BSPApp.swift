@@ -104,7 +104,7 @@ struct HomeTabView: View {
                 Text(gov.localizedStatus).font(.subheadline).foregroundColor(gov.isRunning ? .orange : .secondary)
                 Divider().opacity(0.4)
 
-                InfoRow(title: gov.t("Заряд АКБ", "Battery Level"), value: String(gov.batteryLevel) + "%", valueColor: gov.batteryLevel < 35 ? .red : .primary)
+                InfoRow(title: gov.t("Заряд АКБ", "Battery Level"), value: String(gov.batteryLevel) + "%", valueColor: .primary)
                 InfoRow(title: gov.t("Состояние питания", "Power State"), value: gov.isCharging ? gov.t("Заряжается (блок)", "Charging (locked)") : gov.t("От аккумулятора", "On Battery"), valueColor: gov.isCharging ? .orange : .secondary)
                 InfoRow(title: gov.t("Нагрев корпуса", "Thermal State"), value: thermalLabel, valueColor: thermalColor)
                 InfoRow(title: gov.t("Энергосбережение", "Low Power Mode"), value: gov.isLowPower ? gov.t("Включено", "Enabled") : gov.t("Выключено", "Off"), valueColor: .secondary)
