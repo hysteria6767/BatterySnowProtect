@@ -32,8 +32,8 @@ jobs:
                 path: Info.plist
                 properties:
                   CFBundleDisplayName: BSP
-                  CFBundleShortVersionString: "1.0"
-                  CFBundleVersion: "1"
+                  CFBundleShortVersionString: "1.1"
+                  CFBundleVersion: "2"
                   UILaunchScreen: {}
                   UIBackgroundModes: [audio]
                   CFBundleURLTypes:
@@ -55,10 +55,10 @@ jobs:
 
           mkdir -p Payload
           cp -r build/Release-iphoneos/BatterySnowProtect.app Payload/
-          zip -r bsp-project-1.0.ipa Payload
+          zip -r bsp-project-1.1.ipa Payload
 
       - name: Upload IPA Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: bsp-project-1.0
-          path: bsp-project-1.0.ipa
+          name: bsp-project-1.1
+          path: bsp-project-1.1.ipa
